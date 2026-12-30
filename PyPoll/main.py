@@ -39,14 +39,20 @@ with open(csvpath, encoding='utf-8') as csvfile:
     print("------------------------")
     print(f"The winner is: {name}")
     print("```")
-
+    
+os.makedirs('Analysis', exist_ok=True)
 output_path = os.path.join('Analysis','output_file.csv')
 
 with open(output_path, 'w') as datafile:
     writer = csv.writer(datafile)
+    for candidate in my_dict:
+    number_votes = my_dict[candidate]["votes"]
+    percent = round((number_votes / counter) * 100, 3)
+    writer.writerow([f"{candidate}: {percent}% ({number_votes})"])
 
     writer.writerow(["```Text"])
     writer.writerow(["Election Results"]) 
+    writer.writerow([f"Total Votes: {counter}"])
     writer.writerow(["----------------------------"])
     writer.writerow(["```"])
     
