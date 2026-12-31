@@ -46,9 +46,9 @@ output_path = os.path.join('Analysis','output_file.csv')
 with open(output_path, 'w') as datafile:
     writer = csv.writer(datafile)
     for candidate in my_dict:
-    number_votes = my_dict[candidate]["votes"]
-    percent = round((number_votes / counter) * 100, 3)
-    writer.writerow([f"{candidate}: {percent}% ({number_votes})"])
+        number_votes = my_dict[candidate]["votes"]
+        percent = round((number_votes / counter) * 100, 3)
+        writer.writerow([f"{candidate}: {percent}% ({number_votes})"])
 
     writer.writerow(["```Text"])
     writer.writerow(["Election Results"]) 
