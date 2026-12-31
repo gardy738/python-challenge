@@ -56,5 +56,6 @@ with open(output_path, 'w') as datafile:
         writer.writerow([f"{candidate}: {percent}% ({number_votes})"])
 
     writer.writerow(["----------------------------"])  
+    writer.writerow([f"The winner is: {name}"])
     writer.writerow(["```"])
     
